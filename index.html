@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paquett Studio: Abyss Angler and Slabfall</title>
+<meta name="description" content="Paquett Studio makes Abyss Angler, a fishing game out now on the App Store and Google Play, and Slabfall, a block puzzle that is coming soon.">
+<link rel="canonical" href="https://paquettstudio.github.io/">
+<meta name="theme-color" content="#8fd3f4">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Paquett Studio">
+<meta property="og:title" content="Paquett Studio">
+<meta property="og:description" content="The makers of Abyss Angler and Slabfall.">
+<meta property="og:url" content="https://paquettstudio.github.io/">
+<meta property="og:image" content="https://paquettstudio.github.io/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two games side by side: a boy fishing from a rowboat over a coral reef, and a stone golem holding on to the word Slabfall">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/fira-sans-condensed-black.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="sign"><h1><img src="art/logo.webp" width="256" height="143" alt="Paquett Studio"></h1></header>
+
+<main>
+  <section class="game" aria-labelledby="abyss">
+    <a class="scene sea" href="https://paquettstudio.github.io/abyss-angler/play/" tabindex="-1" aria-hidden="true">
+      <img class="light" src="art/lighthouse.webp" width="173" height="200" alt="">
+      <i class="wave back"></i>
+      <span class="boat"><img src="art/boat.webp" width="560" height="461" alt=""></span>
+      <i class="water"></i>
+      <i class="fish away" style="--y:47%;--t:88s;--d:-23s;--dm:-28s;--w:.3"><img src="art/shoal.webp" width="320" height="101" alt=""></i>
+      <i class="fish" style="--y:49%;--t:62s;--d:-22s;--dm:-28s;--w:.17"><img src="art/regal.webp" width="220" height="153" alt=""></i>
+      <i class="fish away" style="--y:63%;--t:54s;--d:-31s;--dm:-25s;--w:.27"><img src="art/mahi.webp" width="320" height="150" alt=""></i>
+      <i class="fish" style="--y:57%;--t:75s;--d:-48s;--dm:-51s;--w:.23"><img src="art/lionfish.webp" width="300" height="238" alt=""></i>
+      <i class="fish" style="--y:88%;--t:70s;--d:-44s;--dm:-45s;--w:.13"><img src="art/clownfish.webp" width="180" height="112" alt=""></i>
+      <i class="fish away" style="--y:86%;--t:96s;--d:-54s;--dm:-46s;--w:.2"><img src="art/anglerfish.webp" width="260" height="163" alt=""></i>
+      <img class="reef left" src="art/reef.webp" width="170" height="584" alt="">
+      <img class="reef right" src="art/reef.webp" width="170" height="584" alt="">
+      <i class="wave front"></i>
+      <span class="line"><i></i><img src="art/lure.webp" width="128" height="200" alt=""></span>
+      <img class="name" src="art/abyss-title.webp" width="848" height="134" alt="">
+    </a>
+    <div class="floor">
+      <h2 id="abyss"><span class="sr">Abyss Angler. </span>Drop a line.</h2>
+      <p>Every dive goes deeper. So does what is swimming down there.</p>
+      <div class="acts">
+        <a class="badge" href="https://apps.apple.com/app/id6801600805"><img src="art/app-store.svg" width="120" height="40" alt="Download Abyss Angler on the App Store"></a>
+        <a class="badge" href="https://play.google.com/store/apps/details?id=com.paquettstudio.abyssangler"><img src="art/google-play.svg" width="135" height="40" alt="Get Abyss Angler on Google Play"></a>
+        <a class="more" href="https://paquettstudio.github.io/abyss-angler/play/">Try it in your browser</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="game" aria-labelledby="slab">
+    <a class="scene canyon" href="slabfall/" tabindex="-1" aria-hidden="true">
+      <i class="layer sky"></i><i class="layer ridge"></i><i class="layer near"></i>
+      <picture class="golem"><source media="(max-width: 760px)" srcset="art/slabfall-still-s.webp" width="800" height="584"><img src="art/slabfall-still.webp" width="1320" height="731" alt=""></picture>
+    </a>
+    <div class="floor">
+      <h2 id="slab"><span class="sr">Slabfall. </span>Drop a slab.</h2>
+      <p>A block puzzle where nothing stays in mid-air.</p>
+      <div class="acts">
+        <a class="btn" href="slabfall/">See Slabfall</a>
+        <!-- LAUNCH: replace this line with the two store badges, as for Abyss Angler above. -->
+        <p class="soon">Coming soon to the App Store and Google Play</p>
+        <!-- /LAUNCH -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="co">PAQUETT STUDIO LTD</p>
+  <nav aria-label="Abyss Angler"><b>Abyss Angler</b>
+    <a href="https://paquettstudio.github.io/abyss-angler/play/">Play in your browser</a>
+    <a href="https://paquettstudio.github.io/abyss-angler/">Privacy</a></nav>
+  <nav aria-label="Slabfall"><b>Slabfall</b>
+    <a href="https://slabfall-api.paquettstudio.workers.dev/privacy">Privacy</a>
+    <a href="https://slabfall-api.paquettstudio.workers.dev/support">Support</a>
+    <a href="https://slabfall-api.paquettstudio.workers.dev/delete-account">Delete account</a></nav>
+  <p class="legal">Apple and the Apple Logo are trademarks of Apple Inc., registered in the U.S. and other countries. Google Play is a trademark of Google LLC.</p>
+</footer>
+</body>
+</html>

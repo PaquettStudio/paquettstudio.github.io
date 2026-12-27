@@ -1,0 +1,104 @@
+@font-face { font-family: "Fira Slab"; src: url("fonts/fira-sans-condensed-black.woff") format("woff"); font-weight: 900; font-display: fallback; }
+@font-face { font-family: "Fira Slab"; src: url("fonts/fira-sans-condensed-medium.woff") format("woff"); font-weight: 500; font-display: fallback; }
+@font-face { font-family: "Fira Slab"; src: url("fonts/fira-sans-condensed-semibold.woff") format("woff"); font-weight: 600; font-display: fallback; }
+
+:root {
+  --cream: #fff6e2; --ink: #2b1436; --text: #4b2f54; --amber: #ffb52e; --amber-lip: #c77d06; --plum-2: #2b1436;
+  --edge: clamp(8px, 1vw, 12px); --line: clamp(4px, .45vw, 6px); --gut: clamp(20px, 5vw, 72px); --rail: calc(var(--edge) + var(--line));
+}
+* { box-sizing: border-box; }
+html { background: var(--plum-2); -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 500 clamp(18px, .7vw + 13px, 22px)/1.4 "Fira Slab", "Arial Narrow", sans-serif; color: var(--text); overflow-x: clip; }
+h1, h2, p { margin: 0; }
+img { display: block; }
+a { color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 4px solid #1c6cbe; outline-offset: 4px; border-radius: 8px; }
+
+/* ---------- the sign, hanging over the seam ---------- */
+.sign { position: absolute; z-index: 5; top: 0; left: 50%; transform: translateX(-50%); padding: 14px 22px 16px; background: var(--cream); border-radius: 0 0 26px 26px; box-shadow: 0 0 0 var(--edge) var(--amber), 0 0 0 var(--rail) var(--ink); }
+.sign img { width: 128px; height: auto; }
+
+/* ---------- two games ---------- */
+main { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto; min-height: max(600px, 100vh); min-height: max(600px, 100svh); --W: 50vw; --u: min(50vw, 74vh); }
+.game { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-width: 0; }
+.scene { position: relative; display: block; overflow: hidden; min-height: 330px; }
+.scene > * { position: absolute; }
+.game + .game .scene { box-shadow: 0 0 0 var(--line) var(--ink), 0 0 0 calc(var(--line) + var(--edge)) var(--amber), 0 0 0 calc(2 * var(--line) + var(--edge)) var(--ink); clip-path: inset(0 0 0 calc(-2 * var(--line) - var(--edge))); overflow: visible; }
+
+.floor { position: relative; background: var(--cream); padding: clamp(24px, 2.6vw, 40px) var(--gut) clamp(26px, 2.8vw, 44px); margin-top: var(--rail); display: flex; flex-direction: column; }
+.floor::before { content: ""; position: absolute; inset: calc(-1 * var(--rail)) 0 auto; height: var(--rail); background: linear-gradient(var(--ink) var(--line), var(--amber) 0); }
+.floor h2 { font-weight: 900; font-size: clamp(38px, 4.4vw, 68px); line-height: 1; letter-spacing: -.012em; color: var(--ink); }
+.floor p { margin-top: .5em; max-width: 25em; text-wrap: pretty; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: auto; padding-top: 1.1em; min-height: calc(58px + 1.1em); }
+.badge { border-radius: 9px; transition: transform .12s; }
+.badge img { height: 52px; width: auto; }
+.badge:hover { transform: translateY(-2px); }
+.soon { font-weight: 600; line-height: 1.25; margin: 0 0 6px 6px !important; max-width: 13.5em !important; }
+.more { font-weight: 600; text-underline-offset: 4px; padding: 10px 0; margin-left: 4px; }
+.btn { font: 900 clamp(19px, 1.1vw + 10px, 24px)/1 "Fira Slab", "Arial Narrow", sans-serif; color: var(--ink); background: var(--amber); border-radius: 18px; padding: .72em 1.15em .78em; margin-bottom: 6px; text-decoration: none; box-shadow: inset 0 3px 0 #ffdc7e, 0 6px 0 var(--amber-lip); transition: transform .12s, box-shadow .12s; }
+.btn:hover { transform: translateY(-2px); box-shadow: inset 0 3px 0 #ffdc7e, 0 8px 0 var(--amber-lip); }
+.btn:active { transform: translateY(5px); box-shadow: inset 0 3px 0 #ffdc7e, 0 1px 0 var(--amber-lip); }
+
+/* ---------- the sea ---------- */
+.sea { --top: 41%; --b: calc(var(--u) * .5); --bx: calc(50% - var(--b) * .72); background: linear-gradient(#7cc9f3, #dff4fd var(--top)); }
+.light { width: calc(var(--u) * .13); height: auto; left: 13%; bottom: calc(100% - var(--top) - 6px); }
+.boat { left: var(--bx); top: calc(var(--top) - var(--b) * .7); width: var(--b); animation: bob 5s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+.boat img { width: 100%; height: auto; }
+.water { inset: calc(var(--top) + 8px) 0 0; background: linear-gradient(#2fa8dfe6, #2797dbf5 14%, #1f86cf 26%, #14549c 55%, #0c2a63 82%, #0a1c47); }
+.water::before, .water::after { content: ""; position: absolute; top: 0; left: 24%; width: 11%; height: 78%; background: linear-gradient(#fff0, #ffffff38 16%, #fff0); transform: skewX(14deg); transform-origin: 0 0; }
+.water::after { left: 62%; width: 7%; height: 62%; transform: skewX(-16deg); }
+.wave { left: 0; width: calc(100% + 240px); height: 26px; top: calc(var(--top) - 13px); background: url("art/wave.svg") 0 0 / 240px 40px repeat-x; animation: roll 14s linear infinite; }
+.wave.back { background-image: url("art/wave-back.svg"); top: calc(var(--top) - 22px); height: 40px; animation-duration: 21s; animation-direction: reverse; }
+.reef { height: 100%; top: calc(var(--top) - 2px); width: auto; -webkit-mask-image: linear-gradient(transparent 2.5%, #000 17%); mask-image: linear-gradient(transparent 2.5%, #000 17%); }
+.reef.left { left: -34px; } .reef.right { right: -34px; transform: scaleX(-1); }
+.line { left: calc(var(--bx) + var(--b) * .806); top: calc(var(--top) - var(--b) * .7 + var(--b) * .168); height: calc(17% + var(--b) * .532); width: 2px; animation: cast 1.5s cubic-bezier(.3, .7, .3, 1) .3s both; }
+.line > * { animation: dip 5s ease-in-out infinite alternate; }
+.line i { position: absolute; inset: 0; background: #fff; opacity: .9; }
+.line img { position: absolute; top: 100%; left: 1px; width: calc(var(--u) * .062); height: auto; margin-left: calc(var(--u) * -.031); }
+.name { width: min(76%, 640px); height: auto; left: 50%; bottom: 7%; transform: translateX(-50%); }
+.fish { left: 0; top: calc(var(--y) + var(--sink, 0%)); animation: swim var(--t) linear var(--d) infinite; }
+.fish img { width: calc(var(--u) * var(--w)); height: auto; }
+.fish.away { animation-direction: reverse; } .fish.away img { transform: scaleX(-1); }
+@keyframes swim { from { transform: translate3d(-240px, 0, 0); } to { transform: translate3d(calc(var(--W) + 40px), 0, 0); } }
+@keyframes bob { from { transform: rotate(-.5deg); } to { transform: translate3d(0, 5px, 0) rotate(.5deg); } }
+@keyframes dip { to { transform: translate3d(0, 6px, 0); } }
+@keyframes roll { to { transform: translate3d(-240px, 0, 0); } }
+@keyframes cast { from { transform: translate3d(0, -100%, 0); } }
+
+/* ---------- the canyon ---------- */
+.canyon { background: #f8a877; }
+.layer { inset: 0; background-repeat: no-repeat; background-size: cover; }
+.sky { background-image: url("slabfall/art/sky-wide.webp"); background-position: 50% 0; } .ridge { background-image: url("slabfall/art/ridge-wide.webp"); background-position: 74% 30%; } .near { background-image: url("slabfall/art/near-wide.webp"); background-position: 50% 100%; }
+.golem { left: 50%; bottom: 2px; width: min(94%, 100vh, 1100px); transform: translateX(-50%); animation: land .62s cubic-bezier(.55, 0, .9, .55) .35s both; }
+.golem img { width: 100%; height: auto; }
+@keyframes land { from { transform: translate3d(-50%, -130%, 0); } }
+
+/* ---------- company ---------- */
+.foot { background: var(--plum-2); color: #dccbe2; padding: 40px var(--gut) 48px; font-size: 18px; display: flex; flex-wrap: wrap; gap: 14px 48px; align-items: baseline; }
+.foot a { color: #fff6e2; text-underline-offset: 4px; display: inline-block; padding: 8px 0; margin-left: 18px; }
+.foot :focus-visible { outline-color: var(--amber); }
+.foot b { font-weight: 900; }
+.foot .co { margin-right: auto; }
+.foot .legal { width: 100%; font-size: 16px; color: #c3aecb; }
+
+/* ---------- phone ---------- */
+@media (max-width: 760px), (max-aspect-ratio: 1/1) and (max-width: 900px) {
+  main { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; --W: 100vw; --u: min(100vw, 48vh); }
+  .game { grid-row: auto; grid-template-rows: auto auto; }
+  .scene { height: 62vh; height: 62svh; min-height: 380px; }
+  .canyon { height: 58vh; height: 58svh; }
+  .game + .game .scene { box-shadow: none; clip-path: none; overflow: hidden; border-top: var(--edge) solid var(--amber); }
+  .game + .game { border-top: var(--line) solid var(--ink); }
+  .sign { padding: 10px 16px 12px; } .sign img { width: 104px; }
+  .sea { --top: 46%; } .golem { width: min(94%, 66vh); }
+  .acts { margin-top: 0; } .more { margin-left: 0; } .soon { margin-left: 0 !important; max-width: none !important; }
+  .reef.left { left: -68px; } .reef.right { right: -68px; } .fish { animation-delay: var(--dm); }
+  .foot { flex-direction: column; gap: 14px; } .foot nav { display: flex; flex-wrap: wrap; column-gap: 22px; } .foot b { width: 100%; } .foot a { margin: 0; }
+}
+@media (max-width: 760px) and (max-height: 720px) { .sea { --top: 51%; --sink: 5%; } .sign img { width: 92px; } }
+@media (max-width: 400px) { .badge img { height: 46px; } .acts { gap: 12px; } }
+@media (prefers-reduced-motion: reduce) {
+  .boat, .wave, .line, .line > *, .golem { animation: none; }
+  .fish { animation-play-state: paused; }
+}
