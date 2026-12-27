@@ -23,7 +23,7 @@
     var word = tall ? 6.5 : 13.6, k = M.asc / M.total;
     var cell = Math.min(W / film.W, (S - 4) / (film.R + word * k + (tall ? 0.3 : 0.12)));
     L = { W: W, H: H, S: S, c: cell, ox: (W - film.W * cell) / 2, dpr: dpr, tall: tall, scale: word * cell / M.total };
-    L.lx = tall ? L.ox + 0.36 * cell : (W - word * cell) / 2;
+    L.lx = tall ? L.ox + 0.52 * cell : (W - word * cell) / 2;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     var bottom = film.R - Math.min.apply(0, tops(film.end));
     letters = M.word.split('').map(function (ch, i) {
