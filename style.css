@@ -34,7 +34,7 @@ main { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr au
 .badge { border-radius: 9px; transition: transform .12s; }
 .badge img { height: 52px; width: auto; }
 .badge:hover { transform: translateY(-2px); }
-.soon { font-weight: 600; line-height: 1.25; margin: 0 0 6px 6px !important; max-width: 13.5em !important; }
+.soon { font-weight: 600; line-height: 1.25; margin: 0 0 6px !important; max-width: 13.5em !important; }
 .more { font-weight: 600; text-underline-offset: 4px; padding: 10px 0; margin-left: 4px; }
 .btn { font: 900 clamp(19px, 1.1vw + 10px, 24px)/1 "Fira Slab", "Arial Narrow", sans-serif; color: var(--ink); background: var(--amber); border-radius: 18px; padding: .72em 1.15em .78em; margin-bottom: 6px; text-decoration: none; box-shadow: inset 0 3px 0 #ffdc7e, 0 6px 0 var(--amber-lip); transition: transform .12s, box-shadow .12s; }
 .btn:hover { transform: translateY(-2px); box-shadow: inset 0 3px 0 #ffdc7e, 0 8px 0 var(--amber-lip); }
